@@ -1,0 +1,177 @@
+//
+// _table.scss
+//
+
+:root {
+    --table-hover-bg: rgba(0, 0, 0, 0.075);
+    --table-head-separator: rgb(0, 0, 0);
+    --table-head-text: rgb(0, 0, 0);
+}
+
+[data-dark-mode] {
+    --table-hover-bg: rgba(255, 255, 255, 0.075);
+    --table-head-separator: rgb(255, 255, 255);
+    --table-head-text: rgb(255, 255, 255);
+}
+
+// Default Table
+caption {
+  caption-side: top;
+  padding: 10px;
+  border: solid 2px var(--table-head-separator);
+  border-top: none;
+  //border-bottom: none;
+  border-right: none;
+  border-left: none;
+  font-weight: bold;
+  text-align: center;
+  color: var(--table-head-text);
+}
+
+table {
+    td {
+        border-top: 1px solid var(--card-border-color);
+    }
+    td, th {
+        border-right: 1px solid var(--card-border-color);
+        padding: 8px 12px;
+    }
+    td:last-child, th:last-child {
+        border-right: 0;
+    }
+}
+
+// Shortcode Table
+.table {
+    --bs-table-color: var(--text-default);
+    --bs-table-bg: transparent;
+    --bs-table-accent-bg: none;
+    --bs-table-striped-color: var(--text-default);
+    --bs-table-striped-bg: var(--alert-primary-bg);
+    --bs-table-hover-color: var(--text-default);
+    --bs-table-hover-bg: var(--table-hover-bg);
+
+    color: var(--text-default);
+    font-size: 0.875rem;
+    border-collapse: separate;
+    border-spacing: 0;
+
+    > :not(caption) > * > * {
+        padding: 1rem 1rem;
+        border-bottom-width: 0;
+    }
+
+    tbody {
+        vertical-align: top;
+        border-top: 20px solid black;
+
+        td {
+            border-top: inherit;
+            border-bottom-width: 1px;
+        }
+
+        td:first-child {
+            border-left-width: 0px;
+        }
+
+        td:last-child {
+            border-right: inherit;
+            border-right-width: 0px;
+        }
+
+        tr:first-child {
+            td {
+                border-top: 2px solid var(--table-head-separator);
+            }
+            td:first-child {
+                border-top-left-radius: 0px;
+            }
+            td:last-child {
+                border-top-right-radius: 0px;
+            }
+        }
+
+        tr:last-child {
+            td:first-child {
+                border-bottom-left-radius: 0px;
+            }
+            td:last-child {
+                border-bottom-right-radius: 0px;
+            }
+        }
+    }
+
+    td, th {
+        border-right: 0;
+    }
+
+    thead, tbody, tfoot, tr, td, th {
+        border-color: var(--card-border-color);
+    }
+
+    thead tr th {
+        text-transform: uppercase;
+        color: var(--table-head-text);
+        font-weight: bold;
+        //background: lightgray;
+
+    }
+}
+
+.table-sm,
+.table-striped,
+.table-borderless,
+.table-hover,
+.table-striped-columns {
+    > :not(caption) > * > * {
+        padding: 0.6rem 0.6rem;
+    }
+}
+
+@media (max-width: 1199px) {
+
+    .table-sm,
+    .table-striped,
+    .table-borderless,
+    .table-hover,
+    .table-striped-columns {
+        > :not(caption)>*>* {
+            padding: 0.6rem 0.25rem;
+        }
+    }
+}
+
+.table-xs {
+    > :not(caption) > * > * {
+        padding: 0.25rem 0.25rem;
+    }
+}
+
+.table-borderless {
+    > :not(caption)>*>* {
+        border-bottom-width: 0 !important;
+    }
+
+    td:first-child {
+        border-left-width: 0 !important;
+    }
+
+    td:last-child {
+        border-right-width: 0 !important;
+    }
+
+    tr:first-child td {
+        border-top-width: 0 !important;
+    }
+}
+
+.table-striped-columns > :not(caption) > tr > th:nth-child(2n) {
+    --bs-table-striped-bg: none;
+}
+
+// Responsive Table
+.table-responsive {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+}
